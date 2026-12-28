@@ -9,15 +9,13 @@ export async function actAsGuest(route: string = '/'): Promise<NuxtPage> {
 }
 
 export async function actAsUser(route: string = '/'): Promise<NuxtPage> {
-  const page = await createPage(url('/'))
+  const page = await createPage()
 
   await page.context().addCookies([
     { name: 'laravel_session', value: base64('1'), url: url('/') },
   ])
 
-  if (route !== '/') {
-    await page.goto(url(route))
-  }
+  await page.goto(url(route), { waitUntil: 'hydration' })
 
   return page
 }
