@@ -18,7 +18,7 @@ describe('nuxt-laravel-echo module', async () => {
 
   it('initializes Echo and Pusher instances on the window', async () => {
     const page = await actAsGuest('/echo')
-    await waitForHydration(page, '/echo')
+    await waitForHydration(page, '/echo', 'hydration')
 
     expect(await page.evaluate(() => typeof window.Echo !== 'undefined')).toBe(true)
     expect(await page.evaluate(() => typeof window.Pusher !== 'undefined')).toBe(true)
@@ -26,7 +26,7 @@ describe('nuxt-laravel-echo module', async () => {
 
   it('configures Echo with the module options from nuxt.config', async () => {
     const page = await actAsGuest('/echo')
-    await waitForHydration(page, '/echo')
+    await waitForHydration(page, '/echo', 'hydration')
 
     const options = await page.evaluate(() => ({
       broadcaster: window.Echo.options.broadcaster,
@@ -47,7 +47,7 @@ describe('nuxt-laravel-echo module', async () => {
 
   it('rejects private channel authorization for unauthenticated users', async () => {
     const page = await actAsGuest('/echo')
-    await waitForHydration(page, '/echo')
+    await waitForHydration(page, '/echo', 'hydration')
 
     const result = await page.evaluate(async () => {
       const echo = window.Echo
@@ -69,7 +69,7 @@ describe('nuxt-laravel-echo module', async () => {
 
   it('authorizes private channel when session cookie is present', async () => {
     const page = await actAsUser('/echo')
-    await waitForHydration(page, '/echo')
+    await waitForHydration(page, '/echo', 'hydration')
 
     const result = await page.evaluate(async () => {
       const echo = window.Echo
@@ -91,7 +91,7 @@ describe('nuxt-laravel-echo module', async () => {
 
   it('sets X-XSRF-TOKEN header on the auth request when cookie is missing', async () => {
     const page = await actAsGuest('/echo')
-    await waitForHydration(page, '/echo')
+    await waitForHydration(page, '/echo', 'hydration')
 
     await page.evaluate(() => {
       document.cookie = 'XSRF-TOKEN=; Max-Age=0; path=/'
